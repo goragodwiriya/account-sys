@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="">
+  <title>ระบบบัญชีแยกประบบ - General Ledger System</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+  <!-- Login Screen -->
+  <div id="login-screen" class="auth-screen">
+    <div class="auth-container">
+      <div class="auth-card">
+        <h1>ระบบบัญชีแยกประเภท</h1>
+        <p class="subtitle">General Ledger Accounting System</p>
+
+        <form id="login-form">
+          <div class="form-group">
+            <label for="username">ชื่อผู้ใช้</label>
+            <input type="text" id="username" name="username" required autocomplete="username">
+          </div>
+
+          <div class="form-group">
+            <label for="password">รหัสผ่าน</label>
+            <input type="password" id="password" name="password" required autocomplete="current-password">
+          </div>
+
+          <div id="login-error" class="error-message" style="display: none;"></div>
+
+          <button type="submit" class="btn btn-primary btn-block">เข้าสู่ระบบ</button>
+        </form>
+
+        <div class="demo-credentials">
+          <p><strong>บัญชีทดสอบ:</strong></p>
+          <p>ผู้ดูแล: admin / password</p>
+          <p>นักบัญชี: accountant1 / password</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Application -->
+  <div id="main-app" style="display: none;">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <h1>ระบบบัญชีแยกประเภท</h1>
+      </div>
+      <div class="header-right">
+        <span class="user-info">
+          <span id="current-user-name"></span>
+          <span class="role-badge" id="current-user-role"></span>
+        </span>
+        <button id="logout-btn" class="btn btn-sm btn-outline">ออกจากระบบ</button>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="main-nav">
+      <ul>
+        <li><a href="#" data-module="dashboard" class="nav-link active">หน้าหลัก</a></li>
+        <li><a href="#" data-module="gl" class="nav-link">บัญชีแยกประเภท</a></li>
+        <li><a href="#" data-module="sales" class="nav-link">ขาย</a></li>
+        <li><a href="#" data-module="purchase" class="nav-link">ซื้อ</a></li>
+        <li><a href="#" data-module="ar" class="nav-link">ลูกหนี้</a></li>
+        <li><a href="#" data-module="ap" class="nav-link">เจ้าหนี้</a></li>
+        <li><a href="#" data-module="inventory" class="nav-link">คลังสินค้า</a></li>
+        <li><a href="#" data-module="reports" class="nav-link">รายงาน</a></li>
+        <li><a href="#" data-module="period" class="nav-link">ปิดงวด</a></li>
+        <li><a href="#" data-module="settings" class="nav-link">ตั้งค่า</a></li>
+      </ul>
+    </nav>
+
+    <!-- Content Area -->
+    <main class="content-area" id="content-area">
+      <div class="loading-spinner" id="loading-spinner" style="display: none;">
+        <div class="spinner"></div>
+        <p>กำลังโหลด...</p>
+      </div>
+
+      <!-- Content will be loaded here dynamically -->
+    </main>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container"></div>
+  </div>
+
+  <!-- Modal Container -->
+  <div id="modal-container"></div>
+
+  <!-- Scripts -->
+  <script src="assets/js/app.js"></script>
+  <!-- Component scripts (must load before modules) -->
+  <script src="assets/js/modules/modal.js"></script>
+  <script src="assets/js/components/table.js"></script>
+  <script src="assets/js/components/form.js"></script>
+  <script src="assets/js/components/toast.js"></script>
+
+  <!-- Module scripts -->
+  <script src="assets/js/modules/auth.js"></script>
+  <script src="assets/js/modules/gl.js"></script>
+  <script src="assets/js/modules/sales.js"></script>
+  <script src="assets/js/modules/purchase.js"></script>
+  <script src="assets/js/modules/ar.js"></script>
+  <script src="assets/js/modules/ap.js"></script>
+  <script src="assets/js/modules/inventory.js"></script>
+  <script src="assets/js/modules/period.js"></script>
+  <script src="assets/js/modules/reports.js"></script>
+  <script src="assets/js/modules/settings.js"></script>
+</body>
+
+</html>

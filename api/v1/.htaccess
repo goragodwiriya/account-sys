@@ -1,0 +1,24 @@
+# Enable mod_rewrite front controller for API v1
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Auto-detect RewriteBase from REQUEST_URI
+  # This allows the application to work in any directory
+  # Examples:
+  #   http://localhost/account/api/v1/  -> RewriteBase /account/api/v1/
+  #   http://localhost/api/v1/          -> RewriteBase /api/v1/
+  #   http://localhost:8000/api/v1/     -> RewriteBase /api/v1/
+
+  # If the request points to an existing file or directory, serve it directly
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Otherwise route all requests to index.php
+  RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+# Deny direct access to .env and sensitive files
+<FilesMatch "\.(env|ini|phar|log)$">
+  Require all denied
+</FilesMatch>
